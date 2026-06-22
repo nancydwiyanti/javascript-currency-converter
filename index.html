@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+</head>
+<body>
+
+    <h1>Currency Converter</h1>
+
+    <input type="number"
+           id="amount"
+           placeholder="Masukkan jumlah">
+
+    <select id="from">
+        <option value="USD">USD</option>
+        <option value="IDR">IDR</option>
+        <option value="EUR">EUR</option>
+    </select>
+
+    <select id="to">
+        <option value="IDR">IDR</option>
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+    </select>
+
+    <button onclick="convertCurrency()">Convert</button>
+
+    <div id="hasil"></div>
+    <h2 id="result"></h2>
+
+    <script>
+
+    async function convertCurrency() {
+        try {
+
+        let amount = parseFloat(document.getElementById("amount").value);
+            if (!amount || amount <= 0) {
+            alert("Masukkan jumlah yang valid");
+            return;
+            }
+
+        let from = document.getElementById("from").value;
+        let to = document.getElementById("to").value;
+
+        document.getElementById("result").innerHTML = "Loading...";
+
+        let url = `https://api.exchangerate-api.com/v4/latest/${from}`;
+
+        let response = await fetch(url);
+        let data = await response.json();
+        
+        let rate = data.rates[to];
+       
+        let hasilKonversi = amount * rate;
+
+        document.getElementById("result").innerHTML = `${amount} ${from} = ${hasilKonversi.toLocaleString("id-ID")} ${to}`;
+
+        } catch (error) {
+            document.getElementById("result").innerHTML = "Terjadi kesalahan. Coba lagi.";
+            console.error(error);
+        }
+    }
+        document.getElementById("amount")
+                .addEventListener("keydown", function(event){
+                if(event.key === "Enter"){
+                convertCurrency();
+            }
+    });
+
+    </script>
+</body>
+</html>
